@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #080808;
+    color: #e8e8e8;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0f0f0f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c9a227;
+  }
+}
+
+@layer components {
+  .ic-card {
+    @apply bg-ic-card border border-ic-border rounded-lg;
+  }
+
+  .ic-btn {
+    @apply px-4 py-2 rounded font-semibold text-sm transition-all duration-150 cursor-pointer;
+  }
+
+  .ic-btn-gold {
+    @apply ic-btn bg-ic-gold text-ic-dark hover:bg-ic-gold-dark;
+  }
+
+  .ic-btn-red {
+    @apply ic-btn bg-ic-red text-white hover:bg-ic-red-dark;
+  }
+
+  .ic-btn-ghost {
+    @apply ic-btn bg-transparent border border-ic-border text-ic-text hover:border-ic-gold hover:text-ic-gold;
+  }
+
+  .ic-btn-outline {
+    @apply ic-btn bg-transparent border border-ic-gold text-ic-gold hover:bg-ic-gold hover:text-ic-dark;
+  }
+
+  .ic-input {
+    @apply bg-ic-bg border border-ic-border rounded px-3 py-2 text-ic-text text-sm focus:outline-none focus:border-ic-gold w-full;
+  }
+
+  .ic-select {
+    @apply bg-ic-bg border border-ic-border rounded px-3 py-2 text-ic-text text-sm focus:outline-none focus:border-ic-gold w-full cursor-pointer;
+  }
+
+  .ic-label {
+    @apply text-ic-muted text-xs uppercase tracking-wider mb-1 block;
+  }
+
+  .ic-heading {
+    font-family: "Impact", "Arial Black", sans-serif;
+    @apply tracking-wide;
+  }
+
+  .stat-bar-bg {
+    @apply bg-ic-border rounded-full h-1.5 w-full;
+  }
+
+  .badge-face {
+    @apply text-xs px-2 py-0.5 rounded-full bg-blue-900/50 text-blue-300 border border-blue-700;
+  }
+
+  .badge-heel {
+    @apply text-xs px-2 py-0.5 rounded-full bg-red-900/50 text-red-300 border border-red-700;
+  }
+
+  .badge-tweener {
+    @apply text-xs px-2 py-0.5 rounded-full bg-yellow-900/50 text-yellow-300 border border-yellow-700;
+  }
+
+  .scroll-area {
+    @apply overflow-y-auto overflow-x-hidden;
+  }
+}
+
+/* Titlebar drag region */
+.titlebar-drag {
+  -webkit-app-region: drag;
+}
+.titlebar-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Glow effects */
+.gold-glow {
+  box-shadow: 0 0 20px rgba(201, 162, 39, 0.3);
+}
+.red-glow {
+  box-shadow: 0 0 20px rgba(211, 47, 47, 0.3);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 8px rgba(201,162,39,0.4); }
+  50%       { box-shadow: 0 0 20px rgba(201,162,39,0.8); }
+}
+.pulse-gold {
+  animation: pulse-gold 2s ease-in-out infinite;
+}
